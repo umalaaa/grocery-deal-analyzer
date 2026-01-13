@@ -1,0 +1,48 @@
+storage:
+  type: memory
+  path: data/deals.db
+
+google_maps:
+  api_key: "${GOOGLE_MAPS_API_KEY}"
+  base_url: "https://maps.googleapis.com/maps/api/geocode/json"
+
+ai:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  base_url: ""
+  max_tokens: 600
+
+flipp:
+  base_url: "https://flyers-ng.flippback.com/api/flipp"
+  postal_code: "M5V2T6"
+  sid: "${FLIPP_SID}"
+
+stores:
+  - name: "Loblaws"
+    store_id: "loblaws-01"
+    flyer_url: "https://flipp.com/flyers"
+    website_url: "https://www.loblaws.ca"
+    location: "Toronto, ON"
+    latitude: 43.6532
+    longitude: -79.3832
+  - name: "No Frills"
+    store_id: "nofrills-01"
+    flyer_url: "https://flipp.com/flyers"
+    website_url: "https://www.nofrills.ca"
+    location: "Toronto, ON"
+    latitude: 43.6532
+    longitude: -79.3832
+  - name: "Metro"
+    store_id: "metro-01"
+    flyer_url: "https://flipp.com/flyers"
+    website_url: "https://www.metro.ca"
+    location: "Toronto, ON"
+    latitude: 43.6532
+    longitude: -79.3832
+  - name: "Walmart"
+    store_id: "walmart-01"
+    flyer_url: "https://flipp.com/flyers"
+    website_url: "https://www.walmart.ca"
+    location: "Toronto, ON"
+    latitude: 43.6532
+    longitude: -79.3832

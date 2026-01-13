@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Deal Analyzer / 杂货优惠分析器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 data-en="Grocery Deal Analyzer" data-zh="杂货优惠分析器">Grocery Deal Analyzer</h1>
+            <p class="subtitle" data-en="Find the best deals across Toronto supermarkets" data-zh="发现多伦多超市的最佳优惠">Find the best deals across Toronto supermarkets</p>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <h2 data-en="Find Nearest Flyer" data-zh="查找最近传单">Find Nearest Flyer</h2>
+            <form id="search-form" class="search-form">
+                <div class="search-wrapper">
+                    <input
+                        type="text"
+                        id="address-input"
+                        placeholder="Enter your address... / 输入您的地址..."
+                        required
+                    />
+                    <button type="submit" id="search-btn" data-en="Search" data-zh="搜索">Search</button>
+                </div>
+            </form>
+            <div id="search-result" class="search-result hidden">
+                <div class="result-card">
+                    <h3 data-en="Nearest Flyer" data-zh="最近传单">Nearest Flyer</h3>
+                    <div class="result-details">
+                        <p><strong data-en="Store" data-zh="商店">Store:</strong> <span id="nearest-store">-</span></p>
+                        <p><strong data-en="Distance" data-zh="距离">Distance:</strong> <span id="nearest-distance">-</span></p>
+                        <a id="nearest-link" href="#" target="_blank" data-en="View Flyer" data-zh="查看传单">View Flyer</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="summary-section">
+            <h2 data-en="Store Summary" data-zh="商店概览">Store Summary</h2>
+            <div id="loading-summary" class="loading hidden">
+                <span data-en="Loading..." data-zh="加载中...">Loading...</span>
+            </div>
+            <div id="summary-error" class="error hidden"></div>
+            <div id="summary-content" class="summary-grid">
+                <!-- Summary cards will be inserted here -->
+            </div>
+        </section>
+
+        <section class="deals-section">
+            <h2 data-en="Top Deals" data-zh="热门优惠">Top Deals</h2>
+            <div class="deals-controls">
+                <select id="store-filter">
+                    <option value="all" data-en="All Stores" data-zh="所有商店">All Stores</option>
+                    <!-- Store options will be inserted here -->
+                </select>
+                <input
+                    type="text"
+                    id="deal-search"
+                    placeholder="Search products... / 搜索产品..."
+                />
+            </div>
+            <div id="loading-deals" class="loading hidden">
+                <span data-en="Loading..." data-zh="加载中...">Loading...</span>
+            </div>
+            <div id="deals-error" class="error hidden"></div>
+            <div id="deals-table-container">
+                <table id="deals-table">
+                    <thead>
+                        <tr>
+                            <th data-en="Product" data-zh="产品">Product</th>
+                            <th data-en="Store" data-zh="商店">Store</th>
+                            <th data-en="Price" data-zh="价格">Price</th>
+                            <th data-en="Valid Until" data-zh="有效期至">Valid Until</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deals-tbody">
+                        <!-- Deals will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="no-deals" class="no-data hidden" data-en="No deals found" data-zh="未找到优惠">No deals found</p>
+        </section>
+
+        <footer>
+            <p data-en="Data refreshed weekly" data-zh="数据每周更新">Data refreshed weekly</p>
+            <p data-en="Last updated:" data-zh="最后更新:">Last updated:</p> <span id="last-updated">-</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

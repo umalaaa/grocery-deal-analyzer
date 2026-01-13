@@ -1,0 +1,18 @@
+# Weekly Grocery Deals / 每周超市优惠
+
+Generated / 生成日期: {{ .GeneratedAt.Format "2006-01-02" }}
+
+- Stores scanned / 覆盖门店: {{ .StoreCount }}
+- Deals found / 优惠数量: {{ .DealCount }}
+
+{{- if .Highlights }}
+## Highlights / 亮点
+{{- range .Highlights }}
+- {{ . }}
+{{- end }}
+{{ end }}
+
+## Best Prices By Product / 各商品最低价
+{{- range .Summaries }}
+- **{{ .Name }}** ({{ .Category }} {{ .Unit }}): ${{ printf "%.2f" .Lowest.Price }} at {{ .Lowest.Store }}
+{{- end }}
