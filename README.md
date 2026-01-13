@@ -66,6 +66,16 @@ Open http://localhost:8080 after running `-serve`.
 
 运行 `-serve` 后访问 http://localhost:8080。
 
+## Deploy to Render 部署到 Render
+
+1. Create a new Web Service from this repo.
+2. Render auto-detects `render.yaml`.
+3. Set env vars if needed: `GOOGLE_MAPS_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `FLIPP_SID`.
+
+1. 在 Render 创建新的 Web Service。
+2. Render 会自动识别 `render.yaml`。
+3. 需要时设置环境变量：`GOOGLE_MAPS_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_API_KEY`、`ANTHROPIC_API_KEY`、`FLIPP_SID`。
+
 ## Testing 测试
 
 ```bash
